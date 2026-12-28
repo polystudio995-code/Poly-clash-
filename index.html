@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b132b" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="description" content="Poly Clash — Fast-paced tactical geometric tank arena shooter with object pooling, spatial-grid physics, Trapper defense, Boss fights, and full Keyboard, Touch, and TV/Gamepad support." />
+  <title>Poly Clash — Tactical Arena Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Poly Clash game arena"></canvas>
+
+  <!-- Live In-Game HUD -->
+  <div id="hud" class="hidden" aria-live="polite">
+    <div class="hud-top-left">
+      <div class="pill" id="hud-score">Score: 0 &bull; Lv 1</div>
+      <div class="pill" id="hud-meta">FPS: 60 &bull; Tank</div>
+    </div>
+
+    <div class="hud-top-right">
+      <button type="button" class="hud-btn" id="btn-autofire">Auto Fire</button>
+      <button type="button" class="hud-btn" id="btn-autospin">Spin</button>
+      <button type="button" class="hud-btn" id="btn-dash">Dash</button>
+      <button type="button" class="hud-btn" id="btn-tree">Tier (T)</button>
+      <button type="button" class="hud-btn" id="btn-settings-ingame">Settings</button>
+      <button type="button" class="hud-btn" id="btn-ai-ingame">AI Guide</button>
+      <button type="button" class="hud-btn" id="btn-mute">Sound</button>
+      <button type="button" class="hud-btn" id="btn-pause">Pause</button>
+    </div>
+
+    <div id="hud-upgrades" class="hud-upgrades"></div>
+    <div id="hud-stats" class="hud-stats"></div>
+
+    <aside class="hud-leaderboard">
+      <h3>ARENA LEADERS</h3>
+      <div id="lb-list"></div>
+    </aside>
+
+    <div class="hud-bottom-center">
+      <div class="bar-wrap"><div class="bar-fill bar-hp" id="hp-fill" style="width:100%"></div><div class="bar-label" id="hp-label">HP 100%</div></div>
+      <div class="bar-wrap"><div class="bar-fill bar-xp" id="xp-fill" style="width:0%"></div><div class="bar-label" id="xp-label">LV 1 Tank</div></div>
+    </div>
+
+    <div id="touch-controls" class="touch-controls hidden">
+      <div class="joystick joystick-left" id="joy-left"><div class="joystick-knob" id="joy-left-knob"></div></div>
+      <div class="joystick joystick-right" id="joy-right"><div class="joystick-knob" id="joy-right-knob"></div></div>
+    </div>
+  </div>
+
+  <!-- Title / Lobby Screen -->
+  <section id="title-overlay" class="overlay">
+    <div class="card">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true"><span></span></div>
+        <h1>POLY <strong>CLASH</strong></h1>
+      </div>
+      <p class="subtitle">Tactical Geometric Arena Shooter &bull; Web Edition</p>
+
+      <div class="field-row">
+        <input type="text" id="player-name" maxlength="16" placeholder="Commander name" aria-label="Player name" />
+        <select id="theme-select" aria-label="Arena theme">
+          <option value="classic">Classic</option>
+          <option value="neon">Neon</option>
+          <option value="dark">Dark Grid</option>
+          <option value="retro">Retro</option>
+        </select>
+      </div>
+
+      <div class="mode-grid" role="group" aria-label="Game mode">
+        <button type="button" class="chip-btn active" data-mode="ffa">FFA</button>
+        <button type="button" class="chip-btn" data-mode="teams">2 Teams</button>
+        <button type="button" class="chip-btn" data-mode="boss">Boss Raid</button>
+        <button type="button" class="chip-btn" data-mode="sandbox">Sandbox</button>
+      </div>
+
+      <button type="button" class="primary-btn" id="btn-play">PLAY</button>
+
+      <div class="action-row">
+        <button type="button" class="secondary-btn" id="btn-open-settings">Settings</button>
+        <button type="button" class="secondary-btn" id="btn-open-guide">AI Guide</button>
+        <button type="button" class="secondary-btn" id="btn-title-mute">Sound: ON</button>
+        <button type="button" class="secondary-btn" id="btn-fullscreen">Fullscreen</button>
+      </div>
+
+      <div class="pill" id="input-badge">Input: Auto (Mouse / Touch / Gamepad)</div>
+      <div class="controls-note">
+        Desktop: WASD move &bull; Mouse aim &bull; Click/Space fire &bull; Shift dash &bull; Keys 1&ndash;7 (+1 stat)<br />
+        Mobile: Dual touch joysticks &bull; TV/Gamepad: Sticks move/aim, RT fire, A dash, D-Pad (+1 stat)
+      </div>
+
+      <div class="meta-links">
+        <span id="best-score-label">Best: 0</span>
+        <span id="owner-badge-trigger" class="owner-badge-subtle">Owner: S.Akilamuthan</span>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pause Overlay -->
+  <section id="pause-overlay" class="overlay hidden">
+    <div class="card">
+      <h2>PAUSED</h2>
+      <p class="subtitle" id="pause-summary">Ready to resume combat.</p>
+      <button type="button" class="primary-btn" id="btn-resume">RESUME</button>
+      <div class="action-row">
+        <button type="button" class="secondary-btn" id="btn-pause-settings">Settings</button>
+        <button type="button" class="secondary-btn" id="btn-pause-guide">AI Guide</button>
+        <button type="button" class="secondary-btn" id="btn-quit">Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Over Overlay -->
+  <section id="dead-overlay" class="overlay hidden">
+    <div class="card">
+      <h2>DESTROYED</h2>
+      <p class="subtitle" id="dead-summary">Score: 0</p>
+      <button type="button" class="primary-btn" id="btn-respawn">PLAY AGAIN</button>
+      <button type="button" class="secondary-btn" id="btn-dead-menu">Main Menu</button>
+    </div>
+  </section>
+
+  <!-- Compact Draggable Floating AI Guide Orb (46px, Non-Blocking) -->
+  <button
+    type="button"
+    id="ai-floating-pill"
+    class="ai-pill"
+    aria-label="Open Poly Clash AI Guide (drag to move)"
+    title="AI Guide — Tap to chat, drag to move"
+  >
+    <span class="ai-orb" id="ai-pill-orb" aria-hidden="true">
+      <span class="ai-orb-ring"></span>
+      <span class="ai-orb-core"></span>
+      <span class="ai-wave"><i></i><i></i><i></i></span>
+    </span>
+    <span class="ai-orb-dot" id="ai-orb-dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- Non-Blocking Expandable AI Guide Drawer -->
+  <section id="guide-overlay" class="guide-drawer hidden" role="complementary" aria-label="Poly Clash AI Guide">
+    <div class="guide-drawer-card">
+      <div class="guide-left-panel">
+        <div class="guide-drawer-header">
+          <div class="guide-header-titles">
+            <h2>POLY CLASH &bull; AI GUIDE</h2>
+            <p class="guide-drawer-sub">Game info, controls, settings, plans &amp; rules</p>
+          </div>
+          <div class="guide-header-actions">
+            <button type="button" class="guide-icon-btn" id="btn-guide-mute" aria-label="Mute or unmute AI voice" aria-pressed="false" title="Mute AI Voice">&#128266;</button>
+            <button type="button" class="guide-icon-btn" id="btn-guide-close" aria-label="Collapse to floating orb" title="Minimize to orb">_</button>
+          </div>
+        </div>
+
+        <div class="guide-voice-bar">
+          <button type="button" class="guide-live-btn" id="btn-guide-live" aria-pressed="false">Start Live Voice</button>
+          <select id="guide-lang-select" class="guide-lang-select" aria-label="Voice and reply language">
+            <option value="auto" selected>Auto</option>
+            <option value="ta">&#2980;&#2990;&#3007;&#2996;&#3021; (ta-IN)</option>
+            <option value="en">English (en-US)</option>
+            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; (hi-IN)</option>
+          </select>
+        </div>
+        <div class="guide-lang-group" role="group" aria-label="Quick voice language">
+          <button type="button" class="lang-chip active" data-lang="auto">Auto</button>
+          <button type="button" class="lang-chip" data-lang="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</button>
+          <button type="button" class="lang-chip" data-lang="en">EN</button>
+          <button type="button" class="lang-chip" data-lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button>
+        </div>
+
+        <div class="guide-voice-status" id="guide-voice-status">Live voice off &bull; Play while talking anytime.</div>
+        <div class="guide-safety-bar" id="guide-safety-bar">
+          <span class="guide-safe-badge" title="No voice audio is stored; inbox is PIN-locked">&#128737; Account Safe</span>
+          <button type="button" class="guide-check-btn" id="btn-guide-test-mic">Test Mic</button>
+          <span class="guide-ready-pill" id="guide-ready-pill">Checking…</span>
+        </div>
+        <div class="guide-perm-alert hidden" id="guide-perm-alert" role="alert"></div>
+
+        <div class="guide-quick-wrap">
+          <div class="guide-quick-label">QUICK PROMPTS</div>
+          <div class="guide-quick-row">
+            <button type="button" class="guide-quick-chip" data-ask="Controls on Mobile and TV?">Controls</button>
+            <button type="button" class="guide-quick-chip" data-ask="How does Trapper work?">Trapper</button>
+            <button type="button" class="guide-quick-chip" data-ask="What store plans exist?">Plans</button>
+            <button type="button" class="guide-quick-chip" data-ask="Who owns Poly Clash?">Owner</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-right-panel">
+        <div class="guide-chat-header">
+          <span class="guide-chat-title">CONVERSATION</span>
+          <span class="guide-chat-hint">Scroll to read earlier messages</span>
+        </div>
+        <div class="guide-log" id="guide-log"></div>
+        <div class="field-row guide-input-row">
+          <input type="text" id="guide-input" maxlength="180" placeholder="Ask or share a tank idea..." aria-label="Ask AI Guide" />
+          <button type="button" class="secondary-btn guide-send-btn" id="btn-guide-send">Ask</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings > Controls Modal -->
+  <section id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="card settings-card">
+      <div class="settings-header">
+        <h2 id="settings-title">SETTINGS &bull; CONTROLS</h2>
+        <button type="button" class="secondary-btn settings-close-btn" id="btn-settings-close">Close</button>
+      </div>
+
+      <div class="device-status-bar">
+        <div class="device-status-text">
+          <div class="status-title" id="ctrl-active-label">ACTIVE: PC / LAPTOP</div>
+          <div class="status-sub" id="ctrl-detected-label">Auto-detected: PC / Laptop</div>
+        </div>
+        <button type="button" class="auto-pill active" id="btn-ctrl-auto" aria-pressed="true">AUTO ON</button>
+      </div>
+
+      <div class="section-label">CHOOSE YOUR DEVICE CONTROLS</div>
+      <div class="device-grid" role="group" aria-label="Device control mode">
+        <button type="button" class="device-card" data-ctrl-mode="mobile">
+          <span class="device-card-title">Mobile</span>
+          <span class="device-card-sub">Touch Controls</span>
+        </button>
+        <button type="button" class="device-card" data-ctrl-mode="tv">
+          <span class="device-card-title">TV</span>
+          <span class="device-card-sub">Mouse / KB / Remote</span>
+        </button>
+        <button type="button" class="device-card" data-ctrl-mode="pc">
+          <span class="device-card-title">PC / Laptop</span>
+          <span class="device-card-sub">Mouse &amp; Keyboard</span>
+        </button>
+        <button type="button" class="device-card" data-ctrl-mode="controller">
+          <span class="device-card-title">Controller</span>
+          <span class="device-card-sub">Gamepad / Console</span>
+        </button>
+      </div>
+
+      <div class="keybind-panel">
+        <div class="section-label">CUSTOMIZE KEYBINDS</div>
+        <div class="keybind-banner hidden" id="keybind-listen-banner">Press any key or mouse button... (Esc cancels)</div>
+        <div class="keybind-warn hidden" id="keybind-dup-warn"></div>
+        <div class="keybind-list" id="keybind-list"></div>
+        <button type="button" class="secondary-btn reset-binds-btn" id="btn-reset-keybinds">Reset to Default</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upgrade Tree Overlay (T) -->
+  <section id="tree-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tree-title">
+    <div class="card settings-card">
+      <div class="settings-header">
+        <h2 id="tree-title">TANK UPGRADE TREE</h2>
+        <button type="button" class="secondary-btn settings-close-btn" id="btn-tree-close">Close</button>
+      </div>
+      <p class="subtitle">Reach the required level to evolve your tank (Sandbox unlocks all tiers).</p>
+      <div class="tree-grid" id="tree-grid"></div>
+    </div>
+  </section>
+
+  <!-- Private Owner-Only Feedback Inbox (Hidden Trigger + Hashed PIN Lock) -->
+  <section id="owner-inbox-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="inbox-title">
+    <div class="card settings-card inbox-card">
+      <div class="settings-header">
+        <div>
+          <h2 id="inbox-title">OWNER FEEDBACK INBOX</h2>
+          <p class="guide-drawer-sub">Private to Akil Amuthan &bull; Encrypted PIN lock</p>
+        </div>
+        <button type="button" class="secondary-btn settings-close-btn" id="btn-inbox-close">Close</button>
+      </div>
+
+      <div id="inbox-lock-view" class="inbox-lock">
+        <div class="section-label" id="inbox-lock-heading">ENTER OWNER PIN / PASSCODE</div>
+        <p class="guide-drawer-sub" id="inbox-lock-desc">Unlock private player tank ideas and bug reports.</p>
+        <input type="password" id="inbox-pin-input" maxlength="24" placeholder="Enter passcode" autocomplete="off" />
+        <input type="password" id="inbox-pin-confirm" class="hidden" maxlength="24" placeholder="Confirm new passcode" autocomplete="off" />
+        <div class="keybind-warn hidden" id="inbox-pin-error"></div>
+        <button type="button" class="primary-btn" id="btn-inbox-unlock">Unlock Inbox</button>
+      </div>
+
+      <div id="inbox-main-view" class="hidden">
+        <div class="inbox-toolbar">
+          <input type="text" id="inbox-search" placeholder="Search ideas, bugs, player..." aria-label="Search feedback" />
+          <button type="button" class="secondary-btn inbox-mini-btn" id="btn-inbox-export-json">JSON</button>
+          <button type="button" class="secondary-btn inbox-mini-btn" id="btn-inbox-export-csv">CSV</button>
+        </div>
+        <div class="guide-quick-row inbox-filters" id="inbox-filters">
+          <button type="button" class="lang-chip active" data-fb-filter="ALL">All</button>
+          <button type="button" class="lang-chip" data-fb-filter="NEW_TANK_IDEA">New Tank Idea</button>
+          <button type="button" class="lang-chip" data-fb-filter="BALANCE_GAMEPLAY">Balance/Gameplay</button>
+          <button type="button" class="lang-chip" data-fb-filter="BUG_REPORT">Bug Report</button>
+          <button type="button" class="lang-chip" data-fb-filter="OTHER">Other</button>
+        </div>
+        <div class="guide-voice-status hidden" id="inbox-toast"></div>
+        <div class="inbox-list" id="inbox-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
