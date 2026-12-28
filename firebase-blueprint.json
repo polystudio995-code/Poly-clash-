@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "A private or invite-link multiplayer tank room storing host metadata, game mode, deterministic arena seed, member UIDs, and match lifecycle status.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string", "description": "Firebase UID of the room creator." },
+        "hostName": { "type": "string", "description": "Display name of the host (1..20 chars)." },
+        "roomCode": { "type": "string", "description": "6-character uppercase alphanumeric invite code matching the document ID." },
+        "gameMode": {
+          "type": "string",
+          "enum": ["FFA", "TEAMS_2", "TEAMS_4", "MAZE", "DOMINATION", "TAG", "BREAKOUT", "CTF", "BATTLE_ROYALE", "BOSS_RAID", "SANDBOX"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["LOBBY", "PLAYING", "FINISHED"]
+        },
+        "matchSeed": { "type": "integer", "description": "Deterministic seed so all joined players generate the exact same arena layout." },
+        "maxPlayers": { "type": "integer", "description": "Maximum allowed players in this room (2..8)." },
+        "memberUids": { "type": "array", "description": "Bounded list of joined player UIDs (1..8)." },
+        "privateRoom": { "type": "boolean", "description": "Whether the room is invite-only." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on room creation via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on every update via FieldValue.serverTimestamp()." }
+      },
+      "required": ["hostUid", "hostName", "roomCode", "gameMode", "status", "matchSeed", "maxPlayers", "memberUids", "privateRoom", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Per-player lobby loadout and real-time in-match tank state synced independently inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Player Firebase UID matching the document ID." },
+        "hostUid": { "type": "string", "description": "Host UID of the parent room." },
+        "displayName": { "type": "string", "description": "In-game player name (1..20 chars)." },
+        "team": { "type": "string", "enum": ["BLUE", "RED", "PURPLE", "GREEN"] },
+        "squadRole": { "type": "string", "enum": ["DPS", "TANK", "HEALER"] },
+        "ready": { "type": "boolean", "description": "Whether the player is ready to start in the lobby." },
+        "tankClass": { "type": "string", "description": "Equipped TankClass enum name." },
+        "chassis": { "type": "string", "description": "Equipped GarageChassis enum name." },
+        "turret": { "type": "string", "description": "Equipped GarageTurret enum name." },
+        "x": { "type": "number", "description": "World X position inside arena (0..24500)." },
+        "y": { "type": "number", "description": "World Y position inside arena (0..24500)." },
+        "angle": { "type": "number", "description": "Turret aim angle in radians (-10..10)." },
+        "hp": { "type": "number", "description": "Current hit points (0..3000)." },
+        "maxHp": { "type": "number", "description": "Maximum hit points (1..3000)." },
+        "score": { "type": "integer", "description": "Current match score (0..1500000)." },
+        "level": { "type": "integer", "description": "Current tank level (0..60)." },
+        "kills": { "type": "integer", "description": "Current match eliminations (0..500)." },
+        "firing": { "type": "boolean", "description": "Whether the tank is actively firing." },
+        "alive": { "type": "boolean", "description": "Whether the tank is alive in the match." },
+        "visibleTo": { "type": "array", "description": "Denormalized member UIDs allowed to observe this player state (1..8)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on join via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on every update via FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "hostUid", "displayName", "team", "squadRole", "ready", "tankClass", "chassis", "turret", "x", "y", "angle", "hp", "maxHp", "score", "level", "kills", "firing", "alive", "visibleTo", "createdAt", "updatedAt"]
+    },
+    "TeamMessage": {
+      "title": "TeamMessage",
+      "description": "Immutable real-time chat message scoped to team members (or all room members in solo modes) inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "description": "Firebase UID of the message author." },
+        "senderName": { "type": "string", "description": "Display name of the sender (1..20 chars)." },
+        "team": { "type": "string", "enum": ["BLUE", "RED", "PURPLE", "GREEN"] },
+        "text": { "type": "string", "description": "Chat message text (1..140 chars)." },
+        "channel": { "type": "string", "enum": ["TEAM", "ALL"] },
+        "visibleTo": { "type": "array", "description": "Denormalized UIDs permitted to read this message (1..8)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation via FieldValue.serverTimestamp()." }
+      },
+      "required": ["senderUid", "senderName", "team", "text", "channel", "visibleTo", "createdAt"]
+    },
+    "SecurityReport": {
+      "title": "SecurityReport",
+      "description": "Anti-cheat anomaly report visible strictly to the verified app owner for reviewing and banning cheaters.",
+      "type": "object",
+      "properties": {
+        "reportedUid": { "type": "string", "description": "Firebase UID of the suspected player." },
+        "reportedName": { "type": "string", "description": "Display name at the time of detection." },
+        "reporterUid": { "type": "string", "description": "Firebase UID of the client submitting the alert." },
+        "roomCode": { "type": "string", "description": "6-character room code or GLOBAL." },
+        "reason": { "type": "string", "description": "Short violation category." },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "details": { "type": "string", "description": "Concise violation summary (<= 240 chars)." },
+        "status": { "type": "string", "enum": ["OPEN", "DISMISSED", "BANNED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." }
+      },
+      "required": ["reportedUid", "reportedName", "reporterUid", "roomCode", "reason", "severity", "details", "status", "createdAt"]
+    },
+    "BannedPlayer": {
+      "title": "BannedPlayer",
+      "description": "Suspended player UID blocked from multiplayer rooms, player updates, and chat in Firestore security rules.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Banned Firebase UID matching the document ID." },
+        "displayName": { "type": "string", "description": "Player name at time of ban." },
+        "reason": { "type": "string", "description": "Reason for suspension." },
+        "bannedBy": { "type": "string", "description": "Verified owner UID who applied the ban." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set when banned." }
+      },
+      "required": ["uid", "displayName", "reason", "bannedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private per-player profile and progression record stored at users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "displayName": { "type": "string", "description": "In-game player display name (1..20 chars)." },
+        "bestScore": { "type": "integer", "description": "Highest recorded player score (0..10000000)." },
+        "level": { "type": "integer", "description": "Player tank level (0..60)." },
+        "selectedTankClass": { "type": "string", "description": "Equipped TankClass enum token." },
+        "scrap": { "type": "integer", "description": "Scrap currency balance (0..10000000)." },
+        "trophies": { "type": "integer", "description": "Trophy count (0..10000000)." },
+        "dailyKills": { "type": "integer", "description": "Daily elimination count (0..100000)." },
+        "selectedClan": { "type": "string", "description": "Selected ClanId enum token." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable server timestamp set on initial creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on every write." }
+      },
+      "required": ["uid", "displayName", "bestScore", "level", "selectedTankClass", "scrap", "trophies", "dailyKills", "selectedClan", "createdAt", "updatedAt"]
+    },
+    "PlayerFeedback": {
+      "title": "PlayerFeedback",
+      "description": "Write-only player feedback, bug reports, and new tank ideas captured by the AI Guide. Only the verified app owner can read, review, export, or delete entries.",
+      "type": "object",
+      "properties": {
+        "submitterUid": { "type": "string", "description": "Firebase Auth UID of the submitting player." },
+        "playerName": { "type": "string", "description": "Player display name at submission time (or Guest)." },
+        "language": { "type": "string", "description": "Detected BCP-47/short language code (e.g. en, ta, hi)." },
+        "category": { "type": "string", "enum": ["NEW_TANK_IDEA", "BALANCE_GAMEPLAY", "BUG_REPORT", "OTHER"] },
+        "rawMessage": { "type": "string", "description": "Exact player message or voice transcript (1..360 chars)." },
+        "summary": { "type": "string", "description": "Short 1-line summary for owner inbox triage (1..140 chars)." },
+        "reviewed": { "type": "boolean", "description": "Whether the owner has reviewed this submission (always false on create)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["submitterUid", "playerName", "language", "category", "rawMessage", "summary", "reviewed", "createdAt"]
+    },
+    "CloudSave": {
+      "title": "CloudSave",
+      "description": "Protected per-account backup of player progress, owned pets, equipped match pets, and active level passes or combos. Client deletion is prohibited; only the verified app owner can delete.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "playerName": { "type": "string", "description": "Player display name (1..20 chars)." },
+        "bestScore": { "type": "integer", "description": "Highest recorded score (0..10000000)." },
+        "scrap": { "type": "integer", "description": "Scrap currency balance (0..10000000)." },
+        "trophies": { "type": "integer", "description": "Trophy count (0..10000000)." },
+        "dailyKills": { "type": "integer", "description": "Daily elimination count (0..100000)." },
+        "dailyKey": { "type": "integer", "description": "Current UTC/local day key (0..9999999)." },
+        "selectedClan": { "type": "string", "description": "Selected ClanId enum token." },
+        "equippedChassis": { "type": "string", "description": "Equipped GarageChassis enum token." },
+        "equippedTurret": { "type": "string", "description": "Equipped GarageTurret enum token." },
+        "equippedGadget": { "type": "string", "description": "Equipped GarageGadget enum token." },
+        "unlockedParts": { "type": "array", "description": "Unlocked garage parts (<= 64)." },
+        "achievements": { "type": "array", "description": "Unlocked achievement IDs (<= 64)." },
+        "equippedPetIds": { "type": "array", "description": "Selected match pet IDs (<= 3)." },
+        "ownedPetExpiryEntries": { "type": "array", "description": "Active owned pet expiry entries encoded as id:expiresAtMillis:source (<= 10)." },
+        "activePassPlan": { "type": "string", "description": "Optional active LevelPassPlan enum token (e.g. P15, C12) or empty string." },
+        "activePassExpiresAt": { "type": "integer", "description": "Optional active level pass or combo expiry epoch millis (0..4102444800000)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on every save." }
+      },
+      "required": ["uid", "playerName", "bestScore", "scrap", "trophies", "dailyKills", "dailyKey", "selectedClan", "equippedChassis", "equippedTurret", "equippedGadget", "unlockedParts", "achievements", "equippedPetIds", "ownedPetExpiryEntries", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Private and invite-link multiplayer rooms storing match metadata and member list."
+    },
+    "/rooms/{roomCode}/players/{playerUid}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Per-player lobby readiness and real-time in-match tank state."
+    },
+    "/rooms/{roomCode}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TeamMessage" },
+      "description": "Real-time team chat messages within a multiplayer room."
+    },
+    "/securityReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SecurityReport" },
+      "description": "Owner-only anti-cheat alerts and hacker reports."
+    },
+    "/bannedPlayers/{bannedUid}": {
+      "schema": { "$ref": "#/entities/BannedPlayer" },
+      "description": "Server-enforced ban list managed exclusively by the verified app owner."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player profile and progression data."
+    },
+    "/playerFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/PlayerFeedback" },
+      "description": "Write-only player feedback and tank ideas inbox; read/update/delete restricted strictly to the verified app owner."
+    },
+    "/cloudSaves/{userId}": {
+      "schema": { "$ref": "#/entities/CloudSave" },
+      "description": "Protected per-user Cloud Save backup storing owned pets, passes, combos, and progression."
+    }
+  }
+}

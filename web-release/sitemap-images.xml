@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://polyclash.app/gallery.html</loc>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-001-tank-class.png</image:loc>
+      <image:title>Tank Class</image:title>
+      <image:caption>Level 1 Starter class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-002-twin-class.png</image:loc>
+      <image:title>Twin Class</image:title>
+      <image:caption>Level 15 Dual Fire class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-003-sniper-class.png</image:loc>
+      <image:title>Sniper Class</image:title>
+      <image:caption>Level 15 Longshot class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-004-machine-gun-class.png</image:loc>
+      <image:title>Machine Gun Class</image:title>
+      <image:caption>Level 15 Rapid class in CTF</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-005-flank-guard-class.png</image:loc>
+      <image:title>Flank Guard Class</image:title>
+      <image:caption>Level 15 360° Guard class in 2 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-006-triple-shot-class.png</image:loc>
+      <image:title>Triple Shot Class</image:title>
+      <image:caption>Level 30 Spread class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-007-quad-tank-class.png</image:loc>
+      <image:title>Quad Tank Class</image:title>
+      <image:caption>Level 30 4-Way class in 4 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-008-twin-flank-class.png</image:loc>
+      <image:title>Twin Flank Class</image:title>
+      <image:caption>Level 30 Dual Flank class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-009-assassin-class.png</image:loc>
+      <image:title>Assassin Class</image:title>
+      <image:caption>Level 30 Precision class in 2 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-010-overseer-class.png</image:loc>
+      <image:title>Overseer Class</image:title>
+      <image:caption>Level 30 8 Drones class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-011-hunter-class.png</image:loc>
+      <image:title>Hunter Class</image:title>
+      <image:caption>Level 30 Burst class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-012-trapper-class.png</image:loc>
+      <image:title>Trapper Class</image:title>
+      <image:caption>Level 30 Traps class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-013-destroyer-class.png</image:loc>
+      <image:title>Destroyer Class</image:title>
+      <image:caption>Level 30 Cannon class in 4 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-014-gunner-class.png</image:loc>
+      <image:title>Gunner Class</image:title>
+      <image:caption>Level 30 Micro-Fire class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-015-tri-angle-class.png</image:loc>
+      <image:title>Tri-Angle Class</image:title>
+      <image:caption>Level 30 Speedster class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-016-auto-3-class.png</image:loc>
+      <image:title>Auto 3 Class</image:title>
+      <image:caption>Level 30 Ai Turrets class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-017-smasher-class.png</image:loc>
+      <image:title>Smasher Class</image:title>
+      <image:caption>Level 30 Rammer class in 2 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-018-triplet-tank.png</image:loc>
+      <image:title>Triplet Tank</image:title>
+      <image:caption>Level 45 Triple Dps class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-019-penta-shot-tank.png</image:loc>
+      <image:title>Penta Shot Tank</image:title>
+      <image:caption>Level 45 5-Way Fan class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-020-spread-shot-tank.png</image:loc>
+      <image:title>Spread Shot Tank</image:title>
+      <image:caption>Level 45 11-Arc class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-021-octo-tank.png</image:loc>
+      <image:title>Octo Tank</image:title>
+      <image:caption>Level 45 8-Way Ring class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-022-triple-twin-tank.png</image:loc>
+      <image:title>Triple Twin Tank</image:title>
+      <image:caption>Level 45 6-Barrel class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-023-battleship-tank.png</image:loc>
+      <image:title>Battleship Tank</image:title>
+      <image:caption>Level 45 Swarm class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-024-ranger-tank.png</image:loc>
+      <image:title>Ranger Tank</image:title>
+      <image:caption>Level 45 Max Fov class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-025-stalker-tank.png</image:loc>
+      <image:title>Stalker Tank</image:title>
+      <image:caption>Level 45 Stealth class in 4 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-026-overlord-tank.png</image:loc>
+      <image:title>Overlord Tank</image:title>
+      <image:caption>Level 45 Apex Drone class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-027-necromancer-tank.png</image:loc>
+      <image:title>Necromancer Tank</image:title>
+      <image:caption>Level 45 24 Squares class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-028-manager-tank.png</image:loc>
+      <image:title>Manager Tank</image:title>
+      <image:caption>Level 45 Cloak Drone class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-029-factory-tank.png</image:loc>
+      <image:title>Factory Tank</image:title>
+      <image:caption>Level 45 6 Minions class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-030-predator-tank.png</image:loc>
+      <image:title>Predator Tank</image:title>
+      <image:caption>Level 45 3-Stack class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-031-streamliner-tank.png</image:loc>
+      <image:title>Streamliner Tank</image:title>
+      <image:caption>Level 45 5-Micro class in 4 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-032-tri-trapper-tank.png</image:loc>
+      <image:title>Tri-Trapper Tank</image:title>
+      <image:caption>Level 45 Fortress class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-033-gunner-trapper-tank.png</image:loc>
+      <image:title>Gunner Trapper Tank</image:title>
+      <image:caption>Level 45 Hybrid Trap class in 2 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-034-overtrapper-tank.png</image:loc>
+      <image:title>Overtrapper Tank</image:title>
+      <image:caption>Level 45 Trap+Drone class in CTF</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-035-mega-trapper-tank.png</image:loc>
+      <image:title>Mega Trapper Tank</image:title>
+      <image:caption>Level 45 Mega Trap class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-036-auto-trapper-tank.png</image:loc>
+      <image:title>Auto Trapper Tank</image:title>
+      <image:caption>Level 45 Turret Trap class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-037-hybrid-tank.png</image:loc>
+      <image:title>Hybrid Tank</image:title>
+      <image:caption>Level 45 Cannon+Drone class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-038-annihilator-tank.png</image:loc>
+      <image:title>Annihilator Tank</image:title>
+      <image:caption>Level 45 Max Bore class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-039-skimmer-tank.png</image:loc>
+      <image:title>Skimmer Tank</image:title>
+      <image:caption>Level 45 Spin Shell class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-040-rocketeer-tank.png</image:loc>
+      <image:title>Rocketeer Tank</image:title>
+      <image:caption>Level 45 Thrust Missile class in CTF</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-041-auto-gunner-tank.png</image:loc>
+      <image:title>Auto Gunner Tank</image:title>
+      <image:caption>Level 45 Gun+Turret class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-042-sprayer-tank.png</image:loc>
+      <image:title>Sprayer Tank</image:title>
+      <image:caption>Level 45 Chaos Stream class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-043-booster-tank.png</image:loc>
+      <image:title>Booster Tank</image:title>
+      <image:caption>Level 45 Max Speed class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-044-fighter-tank.png</image:loc>
+      <image:title>Fighter Tank</image:title>
+      <image:caption>Level 45 Side Racer class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-045-auto-5-tank.png</image:loc>
+      <image:title>Auto 5 Tank</image:title>
+      <image:caption>Level 45 5 Turrets class in 2 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-046-spike-tank.png</image:loc>
+      <image:title>Spike Tank</image:title>
+      <image:caption>Level 45 Saw Ram class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-047-landmine-tank.png</image:loc>
+      <image:title>Landmine Tank</image:title>
+      <image:caption>Level 45 Cloak Ram class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-048-apex-hydra-apex.png</image:loc>
+      <image:title>Apex Hydra (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Retro arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-049-quantum-overlord-apex.png</image:loc>
+      <image:title>Quantum Overlord (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Classic arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-050-citadel-apex.png</image:loc>
+      <image:title>Citadel (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Neon arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-051-titan-cannon-apex.png</image:loc>
+      <image:title>Titan Cannon (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Dark arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-052-phantom-blade-apex.png</image:loc>
+      <image:title>Phantom Blade (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Retro arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-053-orbital-core-apex.png</image:loc>
+      <image:title>Orbital Core (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Classic arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-054-magnetron-class.png</image:loc>
+      <image:title>Magnetron Class</image:title>
+      <image:caption>Level 15 Polarity class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-055-pendulum-class.png</image:loc>
+      <image:title>Pendulum Class</image:title>
+      <image:caption>Level 15 Cadence class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-056-mirage-class.png</image:loc>
+      <image:title>Mirage Class</image:title>
+      <image:caption>Level 15 Spectral class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-057-fabricator-class.png</image:loc>
+      <image:title>Fabricator Class</image:title>
+      <image:caption>Level 15 Swarm Bay class in Domination</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-058-pylon-class.png</image:loc>
+      <image:title>Pylon Class</image:title>
+      <image:caption>Level 15 Anchor class in CTF</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-059-vortex-loom-class.png</image:loc>
+      <image:title>Vortex Loom Class</image:title>
+      <image:caption>Level 30 Grav Well class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-060-hourglass-class.png</image:loc>
+      <image:title>Hourglass Class</image:title>
+      <image:caption>Level 30 Time Field class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-061-prism-wraith-class.png</image:loc>
+      <image:title>Prism Wraith Class</image:title>
+      <image:caption>Level 30 Refract class in 4 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-062-hive-architect-class.png</image:loc>
+      <image:title>Hive Architect Class</image:title>
+      <image:caption>Level 30 Swarm Hive class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-063-vector-bastion-class.png</image:loc>
+      <image:title>Vector Bastion Class</image:title>
+      <image:caption>Level 30 Impulse class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-064-tether-weaver-tank.png</image:loc>
+      <image:title>Tether Weaver Tank</image:title>
+      <image:caption>Level 45 Harpoon class in World Match</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-065-paradox-engine-tank.png</image:loc>
+      <image:title>Paradox Engine Tank</image:title>
+      <image:caption>Level 45 Echo Volley class in 2 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-066-rift-stalker-tank.png</image:loc>
+      <image:title>Rift Stalker Tank</image:title>
+      <image:caption>Level 45 Intangible class in Maze</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-067-foundry-sovereign-tank.png</image:loc>
+      <image:title>Foundry Sovereign Tank</image:title>
+      <image:caption>Level 45 Constructs class in 4 Teams</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-068-tectonic-rig-tank.png</image:loc>
+      <image:title>Tectonic Rig Tank</image:title>
+      <image:caption>Level 45 Seismic class in FFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-069-event-horizon-apex.png</image:loc>
+      <image:title>Event Horizon (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Classic arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-070-chronos-sovereign-apex.png</image:loc>
+      <image:title>Chronos Sovereign (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Neon arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-071-void-phantom-apex.png</image:loc>
+      <image:title>Void Phantom (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Dark arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-072-nexus-hive-apex.png</image:loc>
+      <image:title>Nexus Hive (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Retro arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-073-astral-citadel-apex.png</image:loc>
+      <image:title>Astral Citadel (Apex)</image:title>
+      <image:caption>Level 60 Apex evolution in Classic arena</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-074-world-match-mega-map.png</image:loc>
+      <image:title>World Match Mega Map</image:title>
+      <image:caption>24,000 x 24,000 global arena skirmish</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-075-free-for-all-arena.png</image:loc>
+      <image:title>Free For All Arena</image:title>
+      <image:caption>Every tank fights solo for top rank</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-076-battle-royale-storm.png</image:loc>
+      <image:title>Battle Royale Storm</image:title>
+      <image:caption>Outlast rivals inside the shrinking ring</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-077-boss-raid-co-op.png</image:loc>
+      <image:title>Boss Raid Co-op</image:title>
+      <image:caption>Five-player squad battles giant bosses</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-078-two-teams-clash.png</image:loc>
+      <image:title>Two Teams Clash</image:title>
+      <image:caption>Blue versus Red base territory battle</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-079-three-teams-warfare.png</image:loc>
+      <image:title>Three Teams Warfare</image:title>
+      <image:caption>Blue, Red, and Green three-way duel</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-080-four-teams-showdown.png</image:loc>
+      <image:title>Four Teams Showdown</image:title>
+      <image:caption>Four corners race to the center nest</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-081-maze-wall-tactics.png</image:loc>
+      <image:title>Maze Wall Tactics</image:title>
+      <image:caption>Navigate tight corridors and bank shots</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-082-domination-turrets.png</image:loc>
+      <image:title>Domination Turrets</image:title>
+      <image:caption>Capture all four arena control turrets</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-083-tag-team-conversion.png</image:loc>
+      <image:title>Tag Team Conversion</image:title>
+      <image:caption>Convert defeated enemies to your team</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-084-capture-the-flag-run.png</image:loc>
+      <image:title>Capture The Flag Run</image:title>
+      <image:caption>Grab enemy flags and sprint to base</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-085-sandbox-test-arena.png</image:loc>
+      <image:title>Sandbox Test Arena</image:title>
+      <image:caption>Switch classes and test builds freely</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-086-fallen-booster-boss.png</image:loc>
+      <image:title>Fallen Booster Boss</image:title>
+      <image:caption>Dodge rapid dash barrages in live combat</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-087-alpha-pentagon-nest.png</image:loc>
+      <image:title>Alpha Pentagon Nest</image:title>
+      <image:caption>Massive XP core guarded by pink crashers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-088-neon-boss-ambush.png</image:loc>
+      <image:title>Neon Boss Ambush</image:title>
+      <image:caption>Glowing firefights against a fierce boss</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-089-apex-boss-takedown.png</image:loc>
+      <image:title>Apex Boss Takedown</image:title>
+      <image:caption>Level 60 Titan faces a giant arena boss</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-090-center-nest-defense.png</image:loc>
+      <image:title>Center Nest Defense</image:title>
+      <image:caption>Hold the pentagon zone with trapper walls</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-091-retro-boss-showdown.png</image:loc>
+      <image:title>Retro Boss Showdown</image:title>
+      <image:caption>Warm blueprint style boss battle scene</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-092-event-horizon-core.png</image:loc>
+      <image:title>Event Horizon Core</image:title>
+      <image:caption>Apex gravity beam inside pentagon nest</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-093-swarm-boss-siege.png</image:loc>
+      <image:title>Swarm Boss Siege</image:title>
+      <image:caption>Overwhelm a boss with allied drone waves</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-094-classic-grid-theme.png</image:loc>
+      <image:title>Classic Grid Theme</image:title>
+      <image:caption>Crisp vector silhouettes on classic grid</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-095-neon-arena-theme.png</image:loc>
+      <image:title>Neon Arena Theme</image:title>
+      <image:caption>High-contrast glowing combat trails</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-096-dark-grid-theme.png</image:loc>
+      <image:title>Dark Grid Theme</image:title>
+      <image:caption>Clean dark backdrop built for focus</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-097-retro-paper-theme.png</image:loc>
+      <image:title>Retro Paper Theme</image:title>
+      <image:caption>Warm vintage grid tactical warfare</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-098-drone-wall-tactics.png</image:loc>
+      <image:title>Drone Wall Tactics</image:title>
+      <image:caption>Command eight triangle drones in sync</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-099-auto-turret-array.png</image:loc>
+      <image:title>Auto Turret Array</image:title>
+      <image:caption>Five independent turrets track every foe</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://polyclash.app/images/poly-clash-100-astral-citadel-apex.png</image:loc>
+      <image:title>Astral Citadel Apex</image:title>
+      <image:caption>Level 60 flagship tank in mega-arena</image:caption>
+    </image:image>
+  </url>
+</urlset>

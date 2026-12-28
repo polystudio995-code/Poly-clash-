@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Poly Clash</string>
+    <string name="app_tagline">Geometric Tank Arena Battle</string>
+    <string name="play_action">PLAY BATTLE</string>
+    <string name="play_again">PLAY AGAIN</string>
+    <string name="return_lobby">LOBBY</string>
+    <string name="sound_on_desc">Mute sound effects</string>
+    <string name="sound_off_desc">Unmute sound effects</string>
+    <string name="pause_desc">Pause match</string>
+    <string name="resume_action">RESUME</string>
+    <string name="quit_match">EXIT MATCH</string>
+    <string name="select_champion_label">CHOOSE YOUR CHAMPION</string>
+    <string name="evolve_banner">APEX EVOLVE!</string>
+    <string name="victory_title">VICTORY!</string>
+    <string name="defeat_title">ELIMINATED</string>
+    <string name="alive_label">ALIVE</string>
+    <string name="kos_label">KOs</string>
+    <string name="orbs_label">ORBS</string>
+    <string name="level_label">LV</string>
+    <string name="dash_label">DASH</string>
+    <string name="ult_label">ULT</string>
+    <string name="fire_label">ATK</string>
+    <string name="stealth_badge">HIDDEN</string>
+    <string name="goal_banking">BANKING...</string>
+    <string name="storm_closing">STORM CLOSING</string>
+    <string name="boss_alert">ALPHA TITAN APPEARED!</string>
+    <string name="trophies_label">TROPHIES</string>
+    <string name="wins_label">WINS</string>
+    <string name="best_kos_label">BEST KOs</string>
+</resources>

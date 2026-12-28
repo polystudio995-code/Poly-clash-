@@ -1,0 +1,6 @@
+{
+  "name": "Poly Clash",
+  "description": "Fast-paced tactical 2D tank arena shooter featuring geometric polygon battles, 73 playable tank evolutions, drone shield tactics, multiplayer squads, verified Creator Mode, and unlimited FPS controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

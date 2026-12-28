@@ -1,0 +1,487 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Verified app owner admin check (server-side enforced)
+    function isOwner() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'sureshsumi0382@gmail.com';
+    }
+
+    function isBanned(uid) {
+      return exists(/databases/$(database)/documents/bannedPlayers/$(uid));
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() == 6 && code.matches('^[A-Z0-9]{6}$');
+    }
+
+    function isValidEnumToken(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen && val.matches('^[A-Z0-9_]+$');
+    }
+
+    function isValidGameMode(mode) {
+      return mode in ['WORLD_MATCH', 'FFA', 'TEAMS_2', 'TEAMS_3', 'TEAMS_4', 'MAZE', 'DOMINATION', 'TAG', 'BREAKOUT', 'CTF', 'BATTLE_ROYALE', 'BOSS_RAID', 'SANDBOX'];
+    }
+
+    function isValidRoomStatus(status) {
+      return status in ['LOBBY', 'PLAYING', 'FINISHED'];
+    }
+
+    function isValidTeam(team) {
+      return team in ['BLUE', 'RED', 'PURPLE', 'GREEN'];
+    }
+
+    function isValidRole(role) {
+      return role in ['DPS', 'TANK', 'HEALER'];
+    }
+
+    function isValidChannel(channel) {
+      return channel in ['TEAM', 'ALL'];
+    }
+
+    function isValidSeverity(sev) {
+      return sev in ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
+    }
+
+    function isValidReportStatus(status) {
+      return status in ['OPEN', 'DISMISSED', 'BANNED'];
+    }
+
+    function isValidTeamMessage(data) {
+      return data.keys().hasAll(['senderUid', 'senderName', 'team', 'text', 'channel', 'visibleTo', 'createdAt']) &&
+             data.keys().hasOnly(['senderUid', 'senderName', 'team', 'text', 'channel', 'visibleTo', 'createdAt']) &&
+             data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128 &&
+             data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 20 &&
+             isValidTeam(data.team) &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 140 &&
+             isValidChannel(data.channel) &&
+             data.visibleTo is list && data.visibleTo.size() >= 1 && data.visibleTo.size() <= 8 &&
+             data.visibleTo[0] is string &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidRoom(data) {
+      return data.keys().hasAll([
+               'hostUid', 'hostName', 'roomCode', 'gameMode', 'status',
+               'matchSeed', 'maxPlayers', 'memberUids', 'privateRoom', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'hostUid', 'hostName', 'roomCode', 'gameMode', 'status',
+               'matchSeed', 'maxPlayers', 'memberUids', 'privateRoom', 'createdAt', 'updatedAt'
+             ]) &&
+             data.hostUid is string && data.hostUid.size() >= 1 && data.hostUid.size() <= 128 &&
+             data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 20 &&
+             isValidRoomCode(data.roomCode) &&
+             isValidGameMode(data.gameMode) &&
+             isValidRoomStatus(data.status) &&
+             data.matchSeed is int && data.matchSeed >= 1 && data.matchSeed <= 9999999 &&
+             data.maxPlayers is int && data.maxPlayers >= 2 && data.maxPlayers <= 8 &&
+             data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 8 &&
+             data.memberUids[0] is string &&
+             data.privateRoom is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRoomPlayer(data) {
+      return data.keys().hasAll([
+               'uid', 'hostUid', 'displayName', 'team', 'squadRole', 'ready',
+               'tankClass', 'chassis', 'turret', 'x', 'y', 'angle', 'hp', 'maxHp',
+               'score', 'level', 'kills', 'firing', 'alive', 'visibleTo', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'hostUid', 'displayName', 'team', 'squadRole', 'ready',
+               'tankClass', 'chassis', 'turret', 'x', 'y', 'angle', 'hp', 'maxHp',
+               'score', 'level', 'kills', 'firing', 'alive', 'visibleTo', 'createdAt', 'updatedAt'
+             ]) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.hostUid is string && data.hostUid.size() >= 1 && data.hostUid.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 20 &&
+             isValidTeam(data.team) &&
+             isValidRole(data.squadRole) &&
+             data.ready is bool &&
+             isValidEnumToken(data.tankClass, 32) &&
+             isValidEnumToken(data.chassis, 32) &&
+             isValidEnumToken(data.turret, 32) &&
+             // Tight anti-cheat bounds matching full World Extra mega-arena (24000x24000) and tank stats
+             data.x is number && data.x >= 0 && data.x <= 24500 &&
+             data.y is number && data.y >= 0 && data.y <= 24500 &&
+             data.angle is number && data.angle >= -10 && data.angle <= 10 &&
+             data.hp is number && data.hp >= 0 && data.hp <= 3000 &&
+             data.maxHp is number && data.maxHp >= 1 && data.maxHp <= 3000 &&
+             data.hp <= data.maxHp + 5 &&
+             data.score is int && data.score >= 0 && data.score <= 1500000 &&
+             data.level is int && data.level >= 0 && data.level <= 60 &&
+             data.kills is int && data.kills >= 0 && data.kills <= 500 &&
+             data.firing is bool &&
+             data.alive is bool &&
+             data.visibleTo is list && data.visibleTo.size() >= 1 && data.visibleTo.size() <= 8 &&
+             data.visibleTo[0] is string &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSecurityReport(data) {
+      return data.keys().hasAll([
+               'reportedUid', 'reportedName', 'reporterUid', 'roomCode',
+               'reason', 'severity', 'details', 'status', 'createdAt'
+             ]) &&
+             data.keys().hasOnly([
+               'reportedUid', 'reportedName', 'reporterUid', 'roomCode',
+               'reason', 'severity', 'details', 'status', 'createdAt'
+             ]) &&
+             data.reportedUid is string && data.reportedUid.size() >= 1 && data.reportedUid.size() <= 128 &&
+             data.reportedName is string && data.reportedName.size() >= 1 && data.reportedName.size() <= 24 &&
+             data.reporterUid is string && data.reporterUid.size() >= 1 && data.reporterUid.size() <= 128 &&
+             data.roomCode is string && (data.roomCode == 'GLOBAL' || isValidRoomCode(data.roomCode)) &&
+             data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 48 &&
+             isValidSeverity(data.severity) &&
+             data.details is string && data.details.size() >= 1 && data.details.size() <= 240 &&
+             isValidReportStatus(data.status) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidBannedPlayer(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'reason', 'bannedBy', 'createdAt']) &&
+             data.keys().hasOnly(['uid', 'displayName', 'reason', 'bannedBy', 'createdAt']) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 24 &&
+             data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 160 &&
+             data.bannedBy is string && data.bannedBy.size() >= 1 && data.bannedBy.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidCloudSave(data) {
+      return data.keys().hasAll([
+               'uid', 'playerName', 'bestScore', 'scrap', 'trophies',
+               'dailyKills', 'dailyKey', 'selectedClan',
+               'equippedChassis', 'equippedTurret', 'equippedGadget',
+               'unlockedParts', 'achievements', 'equippedPetIds',
+               'ownedPetExpiryEntries', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'playerName', 'bestScore', 'scrap', 'trophies',
+               'dailyKills', 'dailyKey', 'selectedClan',
+               'equippedChassis', 'equippedTurret', 'equippedGadget',
+               'unlockedParts', 'achievements', 'equippedPetIds',
+               'ownedPetExpiryEntries', 'activePassPlan', 'activePassExpiresAt',
+               'updatedAt'
+             ]) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 20 &&
+             data.bestScore is int && data.bestScore >= 0 && data.bestScore <= 10000000 &&
+             data.scrap is int && data.scrap >= 0 && data.scrap <= 10000000 &&
+             data.trophies is int && data.trophies >= 0 && data.trophies <= 10000000 &&
+             data.dailyKills is int && data.dailyKills >= 0 && data.dailyKills <= 100000 &&
+             data.dailyKey is int && data.dailyKey >= 0 && data.dailyKey <= 9999999 &&
+             isValidEnumToken(data.selectedClan, 32) &&
+             isValidEnumToken(data.equippedChassis, 32) &&
+             isValidEnumToken(data.equippedTurret, 32) &&
+             isValidEnumToken(data.equippedGadget, 32) &&
+             data.unlockedParts is list && data.unlockedParts.size() <= 64 &&
+             data.achievements is list && data.achievements.size() <= 64 &&
+             data.equippedPetIds is list && data.equippedPetIds.size() <= 3 &&
+             data.ownedPetExpiryEntries is list && data.ownedPetExpiryEntries.size() <= 10 &&
+             (!('activePassPlan' in data) || (data.activePassPlan is string && (data.activePassPlan == '' || isValidEnumToken(data.activePassPlan, 48)))) &&
+             (!('activePassExpiresAt' in data) || (data.activePassExpiresAt is int && data.activePassExpiresAt >= 0 && data.activePassExpiresAt <= 4102444800000)) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Owner-only anti-cheat reports
+    match /securityReports/{reportId} {
+      allow get, list: if isOwner();
+      allow create: if isSignedIn() &&
+                       !isBanned(request.auth.uid) &&
+                       isValidId(reportId) &&
+                       isValidSecurityReport(incoming()) &&
+                       incoming().reporterUid == request.auth.uid &&
+                       incoming().status == 'OPEN';
+      allow update: if isOwner() &&
+                       isValidId(reportId) &&
+                       isValidSecurityReport(incoming()) &&
+                       incoming().reportedUid == existing().reportedUid &&
+                       incoming().reporterUid == existing().reporterUid &&
+                       incoming().createdAt == existing().createdAt;
+      allow delete: if isOwner() && isValidId(reportId);
+    }
+
+    function isValidFeedbackCategory(cat) {
+      return cat in ['NEW_TANK_IDEA', 'BALANCE_GAMEPLAY', 'BUG_REPORT', 'OTHER'];
+    }
+
+    function isValidPlayerFeedback(data) {
+      return data.keys().hasAll([
+               'submitterUid', 'playerName', 'language', 'category',
+               'rawMessage', 'summary', 'reviewed', 'createdAt'
+             ]) &&
+             data.keys().hasOnly([
+               'submitterUid', 'playerName', 'language', 'category',
+               'rawMessage', 'summary', 'reviewed', 'createdAt'
+             ]) &&
+             data.submitterUid is string && data.submitterUid.size() >= 1 && data.submitterUid.size() <= 128 &&
+             data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 32 &&
+             data.language is string && data.language.size() >= 2 && data.language.size() <= 16 &&
+             isValidFeedbackCategory(data.category) &&
+             data.rawMessage is string && data.rawMessage.size() >= 1 && data.rawMessage.size() <= 360 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 140 &&
+             data.reviewed is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // Write-only player feedback & new tank ideas inbox (read/list/update/delete strictly owner-only)
+    match /playerFeedback/{feedbackId} {
+      allow get, list: if isOwner();
+      allow create: if isSignedIn() &&
+                       !isBanned(request.auth.uid) &&
+                       isValidId(feedbackId) &&
+                       isValidPlayerFeedback(incoming()) &&
+                       incoming().submitterUid == request.auth.uid &&
+                       incoming().reviewed == false;
+      allow update: if isOwner() &&
+                       isValidId(feedbackId) &&
+                       isValidPlayerFeedback(incoming()) &&
+                       incoming().submitterUid == existing().submitterUid &&
+                       incoming().rawMessage == existing().rawMessage &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['reviewed']);
+      allow delete: if isOwner() && isValidId(feedbackId);
+    }
+
+    // Owner-managed ban list (users can only inspect their own ban status)
+    match /bannedPlayers/{bannedUid} {
+      allow get: if isOwner() || (isSignedIn() && request.auth.uid == bannedUid);
+      allow list: if isOwner();
+      allow create, update: if isOwner() &&
+                               isValidId(bannedUid) &&
+                               isValidBannedPlayer(incoming()) &&
+                               incoming().uid == bannedUid &&
+                               incoming().bannedBy == request.auth.uid;
+      allow delete: if isOwner() && isValidId(bannedUid);
+    }
+
+    // Per-user Cloud Save backup (strictly owner-only read/write)
+    match /cloudSaves/{userId} {
+      allow get: if isOwner() || (isSignedIn() && request.auth.uid == userId && !isBanned(request.auth.uid));
+      allow list: if isOwner();
+      allow create, update: if isSignedIn() &&
+                               !isBanned(request.auth.uid) &&
+                               isValidId(userId) &&
+                               request.auth.uid == userId &&
+                               isValidCloudSave(incoming()) &&
+                               incoming().uid == request.auth.uid;
+      allow delete: if isOwner();
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+               'uid', 'displayName', 'bestScore', 'level', 'selectedTankClass',
+               'scrap', 'trophies', 'dailyKills', 'selectedClan',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'displayName', 'bestScore', 'level', 'selectedTankClass',
+               'scrap', 'trophies', 'dailyKills', 'selectedClan',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 20 &&
+             data.bestScore is int && data.bestScore >= 0 && data.bestScore <= 10000000 &&
+             data.level is int && data.level >= 0 && data.level <= 60 &&
+             isValidEnumToken(data.selectedTankClass, 32) &&
+             data.scrap is int && data.scrap >= 0 && data.scrap <= 10000000 &&
+             data.trophies is int && data.trophies >= 0 && data.trophies <= 10000000 &&
+             data.dailyKills is int && data.dailyKills >= 0 && data.dailyKills <= 100000 &&
+             isValidEnumToken(data.selectedClan, 32) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Per-user player profile & progression (strictly owner-only read/write)
+    match /users/{userId} {
+      allow get: if isOwner() || (isSignedIn() && request.auth.uid == userId && !isBanned(request.auth.uid));
+      allow list: if isOwner();
+      allow create: if isSignedIn() &&
+                       !isBanned(request.auth.uid) &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().uid == request.auth.uid;
+      allow update: if isSignedIn() &&
+                       !isBanned(request.auth.uid) &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().uid == existing().uid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'bestScore', 'level', 'selectedTankClass',
+                         'scrap', 'trophies', 'dailyKills', 'selectedClan', 'updatedAt'
+                       ]);
+      allow delete: if isOwner() || (isSignedIn() && request.auth.uid == userId);
+    }
+
+    match /rooms/{roomCode} {
+      // Anyone signed in (and not banned) with the exact 6-char room invite code can look up the room.
+      allow get: if isSignedIn() && !isBanned(request.auth.uid) && isValidRoomCode(roomCode);
+
+      // Listing rooms is scoped to members or the verified app owner.
+      allow list: if isOwner() || (isSignedIn() && (request.auth.uid in resource.data.memberUids));
+
+      allow create: if isSignedIn() &&
+                       !isBanned(request.auth.uid) &&
+                       isValidRoomCode(roomCode) &&
+                       isValidRoom(incoming()) &&
+                       incoming().hostUid == request.auth.uid &&
+                       incoming().roomCode == roomCode &&
+                       incoming().status == 'LOBBY' &&
+                       incoming().memberUids.size() == 1 &&
+                       request.auth.uid in incoming().memberUids;
+
+      allow update: if isSignedIn() &&
+                       !isBanned(request.auth.uid) &&
+                       isValidRoomCode(roomCode) &&
+                       isValidRoom(incoming()) &&
+                       existing().status != 'FINISHED' &&
+                       incoming().hostUid == existing().hostUid &&
+                       incoming().roomCode == existing().roomCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Host updates lobby settings or transitions match status
+                         (
+                           existing().hostUid == request.auth.uid &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['gameMode', 'status', 'matchSeed', 'maxPlayers', 'privateRoom', 'updatedAt']) &&
+                           (
+                             incoming().status == existing().status ||
+                             (existing().status == 'LOBBY' && incoming().status == 'PLAYING') ||
+                             (existing().status == 'PLAYING' && incoming().status == 'FINISHED')
+                           )
+                         ) ||
+                         // Action 2: New friend joins via room code / invite link while in LOBBY
+                         (
+                           existing().status == 'LOBBY' &&
+                           existing().memberUids.size() < existing().maxPlayers &&
+                           !(request.auth.uid in existing().memberUids) &&
+                           request.auth.uid in incoming().memberUids &&
+                           incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+                           incoming().memberUids.hasAll(existing().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         ) ||
+                         // Action 3: Existing member leaves room
+                         (
+                           request.auth.uid in existing().memberUids &&
+                           !(request.auth.uid in incoming().memberUids) &&
+                           incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+                           existing().memberUids.hasAll(incoming().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         ) ||
+                         // Action 4: Host or verified app owner removes a suspected hacker from the room
+                         (
+                           (existing().hostUid == request.auth.uid || isOwner()) &&
+                           incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+                           existing().memberUids.hasAll(incoming().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isValidRoomCode(roomCode) &&
+                       (isOwner() || (isSignedIn() && existing().hostUid == request.auth.uid));
+
+      match /players/{playerUid} {
+        allow get: if isOwner() ||
+                      (isSignedIn() && !isBanned(request.auth.uid) && isValidRoomCode(roomCode) && isValidId(playerUid) &&
+                       (request.auth.uid == playerUid || request.auth.uid in resource.data.visibleTo));
+
+        allow list: if isOwner() || (isSignedIn() && (request.auth.uid in resource.data.visibleTo));
+
+        allow create: if isSignedIn() &&
+                         !isBanned(request.auth.uid) &&
+                         isValidRoomCode(roomCode) &&
+                         isValidId(playerUid) &&
+                         request.auth.uid == playerUid &&
+                         isValidRoomPlayer(incoming()) &&
+                         incoming().uid == request.auth.uid &&
+                         request.auth.uid in incoming().visibleTo &&
+                         existsAfter(/databases/$(database)/documents/rooms/$(roomCode)) &&
+                         incoming().hostUid == getAfter(/databases/$(database)/documents/rooms/$(roomCode)).data.hostUid &&
+                         request.auth.uid in getAfter(/databases/$(database)/documents/rooms/$(roomCode)).data.memberUids;
+
+        allow update: if isSignedIn() &&
+                         !isBanned(request.auth.uid) &&
+                         isValidRoomCode(roomCode) &&
+                         isValidId(playerUid) &&
+                         isValidRoomPlayer(incoming()) &&
+                         incoming().uid == existing().uid &&
+                         incoming().hostUid == existing().hostUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action 1: Owner updates their own lobby loadout or real-time live tank state
+                           (
+                             request.auth.uid == playerUid &&
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'displayName', 'team', 'squadRole', 'ready',
+                               'tankClass', 'chassis', 'turret',
+                               'x', 'y', 'angle', 'hp', 'maxHp',
+                               'score', 'level', 'kills', 'firing', 'alive',
+                               'visibleTo', 'updatedAt'
+                             ]) &&
+                             request.auth.uid in incoming().visibleTo
+                           ) ||
+                           // Action 2: Room host syncs denormalized visibleTo when players join/leave
+                           (
+                             existing().hostUid == request.auth.uid &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['visibleTo', 'updatedAt'])
+                           )
+                         );
+
+        allow delete: if isValidRoomCode(roomCode) && isValidId(playerUid) &&
+                         (isOwner() || (isSignedIn() && (request.auth.uid == playerUid || existing().hostUid == request.auth.uid)));
+      }
+
+      match /messages/{messageId} {
+        allow get: if isOwner() ||
+                      (isSignedIn() && !isBanned(request.auth.uid) && isValidRoomCode(roomCode) && isValidId(messageId) &&
+                       (request.auth.uid == resource.data.senderUid || request.auth.uid in resource.data.visibleTo));
+
+        allow list: if isOwner() || (isSignedIn() && (request.auth.uid in resource.data.visibleTo));
+
+        allow create: if isSignedIn() &&
+                         !isBanned(request.auth.uid) &&
+                         isValidRoomCode(roomCode) &&
+                         isValidId(messageId) &&
+                         isValidTeamMessage(incoming()) &&
+                         incoming().senderUid == request.auth.uid &&
+                         request.auth.uid in incoming().visibleTo &&
+                         exists(/databases/$(database)/documents/rooms/$(roomCode)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/rooms/$(roomCode)).data.memberUids;
+
+        // Chat messages are immutable once sent
+        allow update: if false;
+
+        allow delete: if isValidRoomCode(roomCode) && isValidId(messageId) &&
+                         (isOwner() || (isSignedIn() && request.auth.uid == resource.data.senderUid));
+      }
+    }
+  }
+}
