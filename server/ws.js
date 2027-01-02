@@ -5,7 +5,7 @@ const { MAX_WS_PAYLOAD_BYTES, RATE_LIMITS, ALLOWED_ORIGINS, isProduction } = req
 const { verifyJwt } = require("./crypto");
 const { SlidingWindowRateLimiter, ConnectionTracker } = require("./rate-limiter");
 
-const WS_MAGIC_GUID = "258EAFA5-E914-47DA-9571-C5AB0DC85B11";
+const WS_MAGIC_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 
 function encodeTextFrame(text) {
   const payload = Buffer.from(text, "utf8");
